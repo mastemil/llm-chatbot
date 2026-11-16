@@ -4,32 +4,59 @@ This is an assignment for Advanced Topic in Computer Graphics.
 
 ## How To...
 
-### Download the repository
+
+### Preparation
+
+#### Download the repository
 
 1. Open GitHub Desktop
 2. Click on `File` -> `Clone Repository`
 3. Select the repository and choose a local path
 4. GitHub Desktop will download all files to that folder so remember it
 
-### Install uv to easily run python projects
+#### Install uv to easily run python projects
 
 1. Open PowerShell on Windows
 2. run the command `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
 
-### Edit files
+#### Prepare LM Studio
+
+1. Download LM Studio
+2. Download the model required in `app.py` (currently `lfm2-1.2b`)
+3. Under `Model Server` (second icon on the left) make sure `Status` is `running`
+4. Make sure LM Studio is running in the background when you want to try the webapp
+
+#### Create a branch on github (only first time)
+1. Open GitHub Desktop
+2. Click on Current branch -> New branch
+3. Give your branch a name like `Maggie-Programming`
+4. Make sure when you push changes you push them on your branch only
+
+### Make Changes
+
+#### Use Github Desktop
+
+1. Always `Fetch` for new changes before starting to work on it (to be safe)
+2. `Pull` changes onto your computer if there are any
+3. Make Changes
+4. `Commit`Changes with a short description of what you did
+5. When you are done for today or with a feature you `Push` your changes so everyone can see them
+6. Repeat if you make new changes
+
+#### Edit files
 
 1. Open Visual Studio Code
 2. Go to the Explorer in VS Code, right click and add the folder you downloaded through GitHub Desktop.
-3. Edit the files in VS Code
+3. Edit the files in VS Code (`app.py`)
 
-### Run the webapp
+#### Run the webapp
 
 1. Open a Terminal with `CTRL + Shift + ö` (might depend on the device) or by clicking `Terminal` -> `New Terminal`
 2. Enter the command and hit `uv run app.py`
 3. Wait until it says `Running on local URL: http://...`
 4. Enter the link (e.g. `http://127.0.0.1:7860`) into your browser to see the webapp
 
-### Restart the program
+#### Restart the program
 
 1. Click on the terminal in VS Code
 2. Hit `CTRL` + `C` to end the program

@@ -12,7 +12,12 @@ from openai import OpenAI
 import random
 
 client = OpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
-situations = [
+situations = [ # Change situations here, the game will randomly chose one on load to give different situations
+    {
+        "system_prompt": "You are a 9-year-old child calling the emergency hotline because your father is having a heart attack. You do not understand what is happening so you cannot directly tell the operator what is going on. Try to get help for your father",
+        "location": "Hound Street",
+        "required_services": ["Ambulance"],
+    },
     {
         "system_prompt": "You are a 9-year-old child calling the emergency hotline because your father is having a heart attack. You do not understand what is happening so you cannot directly tell the operator what is going on. Try to get help for your father",
         "location": "Hound Street",
@@ -27,7 +32,7 @@ def predict(message, history):
     history.append({"role": "user", "content": message})
     stream = client.chat.completions.create(
         messages=[{"role": "system", "content": current["system_prompt"]}] + history,
-        model="liquid/lfm2-1.2b",
+        model="liquid/lfm2-1.2b", #this is the model you need to have downloaded in LM Studio
         stream=True,
     )
     chunks = []
@@ -80,7 +85,7 @@ def generate_boss_response(answer):
     )
     return completion.choices[0].message.content
 
-
+# Change Layout Stuff here with gradio
 with gr.Blocks(title="911 Operator Simulator") as demo:  # Main page
     gr.Markdown("# 911 Operator Simulator")
     gr.Markdown(
@@ -103,7 +108,7 @@ with gr.Blocks(title="911 Operator Simulator") as demo:  # Main page
                 verify_location,
                 [
                     gr.CheckboxGroup(
-                        [
+                        [ # Change Emergency Service Options here
                             "Ambulance",
                             "Firebrigade",
                             "Police",
@@ -114,7 +119,7 @@ with gr.Blocks(title="911 Operator Simulator") as demo:  # Main page
                     ),
                     gr.Textbox(label="Emergency Description"),
                     gr.Dropdown(
-                        [
+                        [ # Change Location Options here
                             "Saint Peter's Church",
                             "Louisville Elementary School",
                             "Hound Street",
