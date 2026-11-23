@@ -11,8 +11,10 @@ import gradio as gr
 from openai import OpenAI
 import random
 
+ai_model = "liquid/lfm2-1.2b"
+
 client = OpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
-situations = [ # Change situations here, the game will randomly chose one on load to give different situations
+situations = [  # Change situations here, the game will randomly chose one on load to give different situations
     {
         "system_prompt": "You are a 9-year-old child calling the emergency hotline because your father is having a heart attack. You do not understand what is happening so you cannot directly tell the operator what is going on. Try to get help for your father",
         "location": "Hound Street",
@@ -22,17 +24,21 @@ situations = [ # Change situations here, the game will randomly chose one on loa
         "system_prompt": "You are a 9-year-old child calling the emergency hotline because your father is having a heart attack. You do not understand what is happening so you cannot directly tell the operator what is going on. Try to get help for your father",
         "location": "Hound Street",
         "required_services": ["Ambulance"],
-    }
+    },
 ]
 
 current = random.choice(situations)
+
+boss_ai = {
+    "system_prompt": "You are the boss of a 911 operator in training. You are strict and expect only perfection of your employes. Give your employe feedback in one or two short sentences based on what they did in response to the 911 call. Dispatchers need to select the correct emergency services, send them to the correct location and give them an accurate description of the emergency. If what was selected by the player aligns with the situation, they are doing a good job. If they selected the wrong emergency services or more than necessary reprimand them. If they chose the wrong address reprimand them and threaten them with firing them because of how dangerous their mistakes are. If they send the wrong description also reprimand them for misguiding the emergency services."
+}
 
 
 def predict(message, history):
     history.append({"role": "user", "content": message})
     stream = client.chat.completions.create(
         messages=[{"role": "system", "content": current["system_prompt"]}] + history,
-        model="liquid/lfm2-1.2b", #this is the model you need to have downloaded in LM Studio
+        model=ai_model,  # this is the model you need to have downloaded in LM Studio
         stream=True,
     )
     chunks = []
@@ -74,16 +80,17 @@ def generate_boss_response(answer):
     )
 
     completion = client.chat.completions.create(
-        model="google/gemma-4-12b-qat",
+        model=ai_model,
         messages=[
             {
                 "role": "system",
-                "content": "You are the boss of a 911 operator in training. You are strict and expect only perfection of your employes. Give your employe feedback in one or two short sentences based on what they did in response to the 911 call. Dispatchers need to select the correct emergency services, send them to the correct location and give them an accurate description of the emergency. If what was selected by the player aligns with the situation, they are doing a good job. If they selected the wrong emergency services or more than necessary reprimand them. If they chose the wrong address reprimand them and threaten them with firing them because of how dangerous their mistakes are. If they send the wrong description also reprimand them for misguiding the emergency services.",
+                "content": boss_ai["system_prompt"],
             },
             {"role": "user", "content": result},
         ],
     )
     return completion.choices[0].message.content
+
 
 # Change Layout Stuff here with gradio
 with gr.Blocks(title="911 Operator Simulator") as demo:  # Main page
@@ -108,7 +115,7 @@ with gr.Blocks(title="911 Operator Simulator") as demo:  # Main page
                 verify_location,
                 [
                     gr.CheckboxGroup(
-                        [ # Change Emergency Service Options here
+                        [  # Change Emergency Service Options here
                             "Ambulance",
                             "Firebrigade",
                             "Police",
@@ -119,7 +126,7 @@ with gr.Blocks(title="911 Operator Simulator") as demo:  # Main page
                     ),
                     gr.Textbox(label="Emergency Description"),
                     gr.Dropdown(
-                        [ # Change Location Options here
+                        [  # Change Location Options here
                             "Saint Peter's Church",
                             "Louisville Elementary School",
                             "Hound Street",
