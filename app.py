@@ -282,7 +282,7 @@ with gr.Blocks(title="911 Dispatcher Simulator") as demo:  # Main page
                         ],
                         label="Emergency Services",
                     ),
-                    gr.Textbox(label="Name of Caller"),
+                    gr.Textbox(label="Description of Emergency"),
                     gr.Dropdown(
                         [  # Change Location Options here
                             "Saint Peter's Church",
