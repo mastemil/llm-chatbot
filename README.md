@@ -4,7 +4,6 @@ This is an assignment for Advanced Topic in Computer Graphics.
 
 ## How To...
 
-
 ### Preparation
 
 #### Download the repository
@@ -22,11 +21,12 @@ This is an assignment for Advanced Topic in Computer Graphics.
 #### Prepare LM Studio
 
 1. Download LM Studio
-2. Download the model required in `app.py` (currently `lfm2-1.2b`)
+2. Download the model required in `app.py` (currently `hermes-3-llama-3.1-8b`)
 3. Under `Model Server` (second icon on the left) make sure `Status` is `running`
 4. Make sure LM Studio is running in the background when you want to try the webapp
 
 #### Create a branch on github (only first time)
+
 1. Open GitHub Desktop
 2. Click on Current branch -> New branch
 3. Give your branch a name like `Maggie-Programming`
@@ -39,7 +39,7 @@ This is an assignment for Advanced Topic in Computer Graphics.
 1. Always `Fetch` for new changes before starting to work on it (to be safe)
 2. `Pull` changes onto your computer if there are any
 3. Make Changes
-4. `Commit`Changes with a short description of what you did
+4. `Commit` Changes with a short description of what you did
 5. When you are done for today or with a feature you `Push` your changes so everyone can see them
 6. Repeat if you make new changes
 
@@ -51,7 +51,7 @@ This is an assignment for Advanced Topic in Computer Graphics.
 
 #### Run the webapp
 
-1. Open a Terminal with `CTRL + Shift + ö` (might depend on the device) or by clicking `Terminal` -> `New Terminal`
+1. Open a Terminal by clicking `Terminal` -> `New Terminal`
 2. Enter the command and hit `uv run app.py`
 3. Wait until it says `Running on local URL: http://...`
 4. Enter the link (e.g. `http://127.0.0.1:7860`) into your browser to see the webapp
@@ -60,8 +60,8 @@ This is an assignment for Advanced Topic in Computer Graphics.
 
 1. Click on the terminal in VS Code
 2. Hit `CTRL` + `C` to end the program
-3. Wait until the program is ended and it shows the prompt (e.g. `C:\Users\magda\...\llm-chatbot>`)
-4. To restart type `uv run app.py`
+3. Wait until the program has ended and it shows the prompt (e.g. `C:\Users\magda\...\llm-chatbot>`)
+4. To restart type `uv run app.py` again
 
 ## Important Resources
 
