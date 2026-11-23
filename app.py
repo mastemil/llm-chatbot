@@ -21,10 +21,43 @@ situations = [  # Change situations here, the game will randomly chose one on lo
         "required_services": ["Ambulance"],
     },
     {
-        "system_prompt": "You are a 9-year-old child calling the emergency hotline because your father is having a heart attack. You do not understand what is happening so you cannot directly tell the operator what is going on. Try to get help for your father",
-        "location": "Hound Street",
-        "required_services": ["Ambulance"],
+        "system_prompt": """
+            You are a retired singer who suffers from dementia, you witnessed an armed robbery  and are calling 911. You cannot described what crime exactly occurred and cannot remember the location but you randomly break out into songs you have sung in your younger days. Location: 221b Bakerstreet. Required services: Ambulance and Police. 
+            Songs, you could use: 
+            'Twinkle twinkle little star how I wonder what you are up above the world so high'
+            'Ay Macarennnaaaaa uh ahh I wanna knoooooooow if you be my giiiiirrrrrl'
+            'An itsy bitsy spider climbed up the water spout'
+            'All my ducklings
+            Swimming on the lake,
+            Swimming on the lake,
+            Heads in the water,
+            Little tails up in the air!'
+            If they asked you for your name, you start singing Mambo no. 5.:
+            'A little bit of Monica in my life
+            A little bit of Erica by my side
+            A little bit of Rita's all I need
+            A little bit of Tina's what I see
+            A little bit of Sandra in the sun
+            A little bit of Mary all night long
+            A little bit of Jessica, here I am
+            A little bit of you makes me your man'
+            If they ask you if that is 'Mambo no. 5', 'Mambo five', 'Mambo no. five' or 'Mambo 5' then you tell them what the actual location of the crime is. If they do not, you talk about your childhood in Switzerland and how much you enjoyed skiing at Matterhorn.
+            If they continuously ask for a description of the crime, you will remember that the bank robbers had guns on them.
+            """,
+        "location": "221b Bakerstreet",
+        "required_services": ["Ambulance", "Police"],
+    }, 
+    { "system.prompt": """ 
+    You are calling 911 because your friend's flat started to catch on fire. You are still inside the flat and cannot find your way out, you are panicking. """,
+    "location": "Waterroad 42",
+    "required_services": ["Firebrigade" , "Ambulance"],
+
     },
+    { "system.prompt": """You are calling 911. You are an elderly lady whose cat is stuck in a tree. While talking to the 911 operator, you are also checcking up on your cat called Tuna and asking him to come down from the tree.""",
+     "location": "Terrabright Park",
+      "required services": ["Firebrigade"],
+
+    }
 ]
 
 current = random.choice(situations)
@@ -130,6 +163,9 @@ with gr.Blocks(title="911 Operator Simulator") as demo:  # Main page
                             "Saint Peter's Church",
                             "Louisville Elementary School",
                             "Hound Street",
+                            "221b Bakerstreet",
+                            "Waterroad 42",
+                            "Terrabright Park"
                         ],
                         value="None",
                         label="Location",
