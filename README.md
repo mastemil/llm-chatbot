@@ -1,8 +1,14 @@
-# LM Chatbot Assignment
+# LLM Chatbot Assignment: 911 Dispatch Simulator
 
-This is an assignment for Advanced Topic in Computer Graphics.
+This is an assignment for Advanced Topics in Computer Graphics.
+In it you play as a 911 Dispatch operator and interact with a local AI model that pretends to be a 911 caller. 
+Try to get all necessary information for a dispatch and try not to get fired by the boss AI.
+
+---
 
 ## How To...
+
+Instructions for fellow team members
 
 ### Preparation
 
